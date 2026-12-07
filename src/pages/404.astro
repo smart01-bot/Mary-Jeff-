@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found | Mary-Jeff" description="The page you're looking for could not be found.">
+  <main class="not-found">
+    <span class="eyebrow">A LITTLE DETOUR</span>
+    <h1>This page has wandered<br /><em>off the honey path.</em></h1>
+    <p>Let's take you back to the store.</p>
+    <a class="button button--dark" href={`${import.meta.env.BASE_URL}/`}>Back to the homepage ↗</a>
+  </main>
+</BaseLayout>
