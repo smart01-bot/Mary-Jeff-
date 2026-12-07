@@ -7,7 +7,7 @@
  *   id: "product-slug",
  *   name: "Confirmed product name",
  *   description: "Business-approved description.",
- *   image: "/images/products/product.webp",
+ *   image: "images/products/product.webp",
  *   variants: [{ id: "250g", label: "250 g", price: 12000, available: true }]
  * }
  */
