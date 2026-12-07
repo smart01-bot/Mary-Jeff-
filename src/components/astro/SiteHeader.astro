@@ -1,0 +1,55 @@
+---
+import { store, whatsappIsConfigured } from "../../data/store";
+
+const base = import.meta.env.BASE_URL;
+const contactHref = whatsappIsConfigured
+  ? `https://wa.me/${store.whatsappNumber.replace(/\D/g, "")}`
+  : "#contact";
+---
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="announcement">
+  <span class="announcement__spark" aria-hidden="true">✳</span>
+  <span>A LITTLE GOLDEN GOODNESS</span>
+  <span class="announcement__spark" aria-hidden="true">✳</span>
+</div>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href={base} aria-label={`${store.name} home`}>
+      <span class="wordmark__seal" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none"><path d="M18 3.8C13.2 10.5 8.1 16 8.1 22.2a9.9 9.9 0 0 0 19.8 0C27.9 16 22.8 10.5 18 3.8Z" fill="currentColor"/><path d="M13.7 22.5c.6 3 2.1 4.6 4.8 5.2" stroke="#F7F3EB" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="wordmark__text">
+        <strong>{store.name}</strong>
+        <small>H O N E Y&nbsp; S T O R E</small>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#collection">The collection</a>
+      <a href="#story">Our story</a>
+      <a href="#ordering">How to order</a>
+      <a class="nav-contact" href={contactHref} target={whatsappIsConfigured ? "_blank" : undefined} rel={whatsappIsConfigured ? "noopener noreferrer" : undefined}>
+        Let's talk <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#primary-nav");
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    nav?.classList.toggle("is-open", !isOpen);
+  });
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Open navigation");
+      nav?.classList.remove("is-open");
+    });
+  });
+</script>
