@@ -1,0 +1,32 @@
+---
+import { store, whatsappIsConfigured } from "../../data/store";
+const year = new Date().getFullYear();
+const whatsappHref = whatsappIsConfigured ? `https://wa.me/${store.whatsappNumber.replace(/\D/g, "")}` : "#contact";
+---
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a class="wordmark wordmark--footer" href={import.meta.env.BASE_URL}>
+          <span class="wordmark__seal" aria-hidden="true">✳</span>
+          <span class="wordmark__text"><strong>{store.name}</strong><small>H O N E Y&nbsp; S T O R E</small></span>
+        </a>
+        <p>A golden touch of nature.<br />A little sweetness for the everyday.</p>
+      </div>
+      <div class="site-footer__links">
+        <div><span class="footer-label">DISCOVER</span><a href="#collection">The collection</a><a href="#story">Our story</a><a href="#ordering">How to order</a></div>
+        <div><span class="footer-label">SAY HELLO</span>
+          {whatsappIsConfigured
+            ? <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            : <span class="footer-muted">WhatsApp contact coming soon</span>}
+          {store.email && <a href={`mailto:${store.email}`}>{store.email}</a>}
+          {store.location && <span>{store.location}</span>}
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© {year} {store.name}. All rights reserved.</span>
+      <span>MADE WITH A LITTLE GOLDEN GOODNESS <b aria-hidden="true">✳</b></span>
+    </div>
+  </div>
+</footer>
