@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/astro/SiteHeader.astro";
+import Hero from "../components/astro/Hero.astro";
+import BrandStory from "../components/astro/BrandStory.astro";
+import SiteFooter from "../components/astro/SiteFooter.astro";
+import Storefront from "../components/react/Storefront";
+---
+<BaseLayout
+  title="Mary-Jeff | A Thoughtful Honey Store"
+  description="Discover the Mary-Jeff honey store. A thoughtful, simple way to explore the collection and enquire about an order."
+>
+  <SiteHeader />
+  <main id="main-content">
+    <Hero />
+    <Storefront client:load />
+    <BrandStory />
+  </main>
+  <SiteFooter />
+</BaseLayout>
