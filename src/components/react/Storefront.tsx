@@ -27,7 +27,7 @@ function ProductCard({
     <article className="product-card">
       <div className="product-card__image">
         <img
-          src={product.image ? `${import.meta.env.BASE_URL}${product.image.replace(/^\\//, "")}` : `${import.meta.env.BASE_URL}images/product-placeholder.svg`}
+          src={product.image ? `${import.meta.env.BASE_URL}${product.image.replace(/^\/+/, "")}` : `${import.meta.env.BASE_URL}images/product-placeholder.svg`}
           alt={product.name}
           loading="lazy"
         />
