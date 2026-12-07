@@ -27,7 +27,7 @@ function ProductCard({
     <article className="product-card">
       <div className="product-card__image">
         <img
-          src={product.image || `${import.meta.env.BASE_URL}images/product-placeholder.svg`}
+          src={product.image ? `${import.meta.env.BASE_URL}${product.image.replace(/^\\//, "")}` : `${import.meta.env.BASE_URL}images/product-placeholder.svg`}
           alt={product.name}
           loading="lazy"
         />
@@ -237,7 +237,7 @@ export default function Storefront() {
                     const variant = product.variants.find((item) => item.id === line.variantId)!;
                     return (
                       <div className="cart-line" key={`${line.productId}-${line.variantId}`}>
-                        <img src={product.image || `${import.meta.env.BASE_URL}images/product-placeholder.svg`} alt="" />
+                        <img src={product.image ? `${import.meta.env.BASE_URL}${product.image.replace(/^\\//, "")}` : `${import.meta.env.BASE_URL}images/product-placeholder.svg`} alt="" />
                         <div className="cart-line__main">
                           <strong>{product.name}</strong>
                           <span>{variant.label} · {variant.price === null ? "Price on request" : formatCurrency(variant.price, store.currency)}</span>
